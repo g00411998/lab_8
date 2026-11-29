@@ -4,8 +4,8 @@ import MovieItem from './movieItem';
 const Movies = (props) => {
     return props.myMovies.map(
         (movie) => {
-            // _id is the MongoDB id
-            return <MovieItem mymovie={movie} key={movie._id}></MovieItem>
+            // _id is the MongoDB id, Reload refreshes the list after a delete
+            return <MovieItem mymovie={movie} key={movie._id} Reload={props.ReloadData}></MovieItem>
         }
     );
 }
