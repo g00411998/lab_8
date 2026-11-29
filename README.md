@@ -1,3 +1,41 @@
+# Lab 8: MERN Delete - Data Representation and Querying
+
+This lab builds on Lab 7. Each movie on the Read page now has a **Delete** button that removes the movie from MongoDB, and the list refreshes on its own afterwards.
+
+## What was done
+
+| Exercise | Change | File |
+|---|---|---|
+| 1 | Continued from the Lab 7 project | - |
+| 2 | `DELETE /api/movie/:id` removes a movie with `Movie.findByIdAndDelete()` | `Server/server.cjs` |
+| 2 | Red **Delete** button on each movie card sends `axios.delete(...)` with the movie's `_id` | `src/components/movieItem.jsx` |
+| 3 | `Reload()` in `read.jsx` fetches the movies again; it is passed as `ReloadData` to `movies.jsx`, then as `Reload` to each `movieItem.jsx`, which calls it after a delete | `src/components/read.jsx`, `movies.jsx`, `movieItem.jsx` |
+
+## Expected behaviour
+
+1. Click **Delete** on a movie: it is removed from MongoDB and the server logs `Deleting movie with ID: ...`.
+2. The movie list reloads straight away without refreshing the page.
+3. Any error while deleting is logged in the browser console.
+
+## How to run
+
+```bash
+npm install
+node Server/server.cjs   # API on http://localhost:4000
+npm run dev              # React app on http://localhost:5173
+```
+
+The React app calls the server on port **4000** (the lab handout uses 3000).
+
+## API routes
+
+- `GET /api/movies` - all movies in the database
+- `POST /api/movies` - add a movie (JSON body: `title`, `year`, `poster`)
+- `GET /api/movie/:id` - one movie by its MongoDB `_id`
+- `DELETE /api/movie/:id` - delete one movie by its MongoDB `_id`
+
+---
+
 # Lab 7: Mongo/MERN - Data Representation and Querying
 
 This lab builds on Lab 6. The Express server now stores movies in **MongoDB Atlas** using **Mongoose**, instead of a hard-coded list.
