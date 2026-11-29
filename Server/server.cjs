@@ -1,4 +1,4 @@
-// Lab 7 - Express server with MongoDB (Mongoose)
+// Lab 8 - Express server with MongoDB (Mongoose)
 const express = require('express');
 const app = express();
 const port = 4000;
@@ -59,6 +59,13 @@ app.post('/api/movies', async (req, res) => {
 app.get('/api/movie/:id', async (req, res) => {
     const movie = await Movie.findById(req.params.id);
     res.send(movie);
+});
+
+// Delete one movie by id
+app.delete('/api/movie/:id', async (req, res) => {
+    console.log('Deleting movie with ID:', req.params.id);
+    const movie = await Movie.findByIdAndDelete(req.params.id);
+    res.status(200).send({ message: 'Movie deleted successfully', movie });
 });
 
 // Start the server
